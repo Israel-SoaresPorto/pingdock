@@ -26,7 +26,7 @@ export function HistorySidebar({
 }: HistorySidebarProps) {
   const isEmpty = items.length === 0;
   return (
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3 p-2">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold text-foreground">Histórico</h2>
@@ -39,7 +39,7 @@ export function HistorySidebar({
           variant="ghost"
           onClick={onClear}
           disabled={isEmpty}
-          className="h-11 rounded-sm px-2.5 text-xs font-medium text-muted-foreground shadow-none hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-50 lg:h-8"
+          className="h-11 rounded-sm px-2.5 text-xs font-medium text-muted-foreground shadow-none hover:text-primary   focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-50 lg:h-8 cursor-pointer"
         >
           Limpar tudo
         </Button>
@@ -68,18 +68,18 @@ export function HistorySidebar({
               <li
                 key={item.id}
                 className={cn(
-                  "flex items-start gap-1.5 rounded-[6px] border p-1 transition-colors",
+                  "flex items-start gap-1.5 rounded-[6px] border p-1 transition-colors has-focus-visible:border-primary focus-within:border-primary has-focus-visible:bg-background focus-within:bg-accent",
                   isSelected
                     ? "border-border bg-surface-selected text-foreground"
                     : "border-transparent bg-surface text-foreground hover:border-border hover:bg-background",
                 )}
               >
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
                   onClick={() => onSelect(item)}
                   aria-current={isSelected ? "true" : undefined}
                   title={item.url}
-                  className="min-w-0 flex-1 cursor-pointer rounded-sm p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="peer min-w-0 h-full flex flex-col items-start flex-1 cursor-pointer rounded-sm p-2 text-left outline-none  hover:bg-transparent focus-visible:ring-transparent focus-visible:border-transparent focus-visible:ring-offset-transparent "
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-2xs font-semibold text-foreground">
@@ -101,13 +101,13 @@ export function HistorySidebar({
                     {item.durationMs} ms ·{" "}
                     {formatHistoryTimestamp(item.timestamp)}
                   </p>
-                </button>
+                </Button>
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={() => onRemove(item.id)}
                   aria-label={`Remover requisição ${item.method} ${displayUrl}`}
-                  className="mt-0.5 size-11 shrink-0 cursor-pointer rounded-sm p-0 text-muted-foreground shadow-none hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:size-8"
+                  className="mt-0.5 size-11 shrink-0 cursor-pointer rounded-sm p-0 text-muted-foreground shadow-none hover:text-primary hover:bg-transparent focus-visible:text-primary focus-within:text-primary" 
                 >
                   <Trash2
                     className="size-4"
