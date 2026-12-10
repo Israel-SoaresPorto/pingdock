@@ -3,31 +3,39 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
-import type { HistoryItem } from "./types/app";
+import { SidebarProvider } from "./components/ui/sidebar";
 
 function setupHistoryInLocalStorage() {
- localStorage.setItem(
-      "pingdock_history",
-      JSON.stringify([
-        {
-          id: "req-1",
-          method: "POST",
-          url: "https://api.exemplo.com/v1/posts",
-          headers: [
-            {
-              id: "h-1",
-              key: "Content-Type",
-              value: "application/json",
-              enabled: true,
-            },
-          ],
-          body: '{"title":"Teste"}',
-          status: 201,
-          durationMs: 245,
-          timestamp: 1700000000000,
-        },
-      ]),
-    );
+  localStorage.setItem(
+    "pingdock_history",
+    JSON.stringify([
+      {
+        id: "req-1",
+        method: "POST",
+        url: "https://api.exemplo.com/v1/posts",
+        headers: [
+          {
+            id: "h-1",
+            key: "Content-Type",
+            value: "application/json",
+            enabled: true,
+          },
+        ],
+        body: '{"title":"Teste"}',
+        status: 201,
+        durationMs: 245,
+        timestamp: 1700000000000,
+      },
+    ]),
+  );
+}
+
+function setupApp() {
+  return render(
+    <SidebarProvider>
+      <App />
+    </SidebarProvider>,
+  );
 }
 
 describe("Página principal", () => {
@@ -47,7 +55,7 @@ describe("Página principal", () => {
       ),
     );
 
-    const { getByLabelText, findByText, getByText } = render(<App />);
+    const { getByLabelText, findByText, getByText } = setupApp();
 
     await user.type(
       getByLabelText("URL da requisição"),
@@ -86,7 +94,7 @@ describe("Página principal", () => {
       ),
     );
 
-    const { getByLabelText, findByRole, getByRole } = render(<App />);
+    const { getByLabelText, findByRole, getByRole } = setupApp();
 
     await user.type(
       getByLabelText("URL da requisição"),
@@ -117,7 +125,7 @@ describe("Página principal", () => {
       )
       .mockRejectedValueOnce(new TypeError("Failed to fetch"));
 
-    const { getByLabelText, getByRole, findByRole } = render(<App />);
+    const { getByLabelText, getByRole, findByRole } = setupApp();
 
     const urlInput = getByLabelText("URL da requisição");
     const submitButton = getByRole("button", { name: "Enviar" });
@@ -144,7 +152,7 @@ describe("Página principal", () => {
 
     setupHistoryInLocalStorage();
 
-    const { getByLabelText, getByRole } = render(<App />);
+    const { getByLabelText, getByRole } = setupApp();
     const urlInput = getByLabelText("URL da requisição");
 
     await user.click(
@@ -164,7 +172,7 @@ describe("Página principal", () => {
 
     setupHistoryInLocalStorage();
 
-    const { getByRole, queryByRole } = render(<App />);
+    const { getByRole, queryByRole } = setupApp();
 
     const removeButton = getByRole("button", {
       name: /Remover requisição/,
@@ -172,7 +180,9 @@ describe("Página principal", () => {
 
     await user.click(removeButton);
 
-    expect(queryByRole("button", { name: /^POST201 api\.exemplo\.com\/v1\/posts/ })).not.toBeInTheDocument();
+    expect(
+      queryByRole("button", { name: /^POST201 api\.exemplo\.com\/v1\/posts/ }),
+    ).not.toBeInTheDocument();
   });
 
   it("limpa todo o histórico e atualiza a lista", async () => {
@@ -180,12 +190,14 @@ describe("Página principal", () => {
 
     setupHistoryInLocalStorage();
 
-    const { getByRole, queryByRole } = render(<App />);
+    const { getByRole, queryByRole } = setupApp();
 
     const clearButton = getByRole("button", { name: "Limpar tudo" });
 
     await user.click(clearButton);
 
-    expect(queryByRole("button", { name: /^POST201 api\.exemplo\.com\/v1\/posts/ })).not.toBeInTheDocument();
+    expect(
+      queryByRole("button", { name: /^POST201 api\.exemplo\.com\/v1\/posts/ }),
+    ).not.toBeInTheDocument();
   });
 });

@@ -22,6 +22,19 @@ const localStorageMock: Storage = {
 }
 
 vi.stubGlobal('fetch', vi.fn<typeof fetch>())
+vi.stubGlobal(
+  'matchMedia',
+  vi.fn((query: string): MediaQueryList => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(() => false),
+  })),
+)
 
 Object.defineProperty(window, 'localStorage', {
   configurable: true,
