@@ -5,6 +5,7 @@ import type { ProxyResponse } from "@/types/api";
 import type { ProxyRequestError } from "@/types/app";
 import { ResponseContent } from "./response-content";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import ResponseHeaders from "./response-headers";
 
 interface ResponsePanelProps {
   response: ProxyResponse | null;
@@ -126,11 +127,11 @@ export function ResponsePanel({
           Headers
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="body" className="mt-4 space-y-2 px-2">
+      <TabsContent value="body" className="h-full overflow-y-auto">
         {error ? (
           <ResponsePanelError error={error} />
         ) : response ? (
-          <ResponseContent response={response} />
+          <ResponseContent response={response} className="p-3 h-full" />
         ) : (
           <ResponsePanelEmpty>
             Nenhuma resposta ainda. Envie uma requisição para ver o conteúdo da
@@ -138,9 +139,12 @@ export function ResponsePanel({
           </ResponsePanelEmpty>
         )}
       </TabsContent>
-      <TabsContent value="headers" className="mt-4 space-y-2 px-2">
+      <TabsContent value="headers" className="h-full px-3 pb-2 overflow-y-auto">
         {response ? (
-          <ResponseContent response={response} />
+          <ResponseHeaders
+            headers={response.headers}
+            className="h-full p-2 overflow-y-auto"
+          />
         ) : (
           <ResponsePanelEmpty>
             Nenhuma resposta ainda. Envie uma requisição para ver os headers

@@ -65,7 +65,7 @@ export function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground w-full">
+    <div className="flex h-dvh flex-col bg-background text-foreground overflow-hidden">
       <header className="sticky top-0 bg-background flex h-14 items-center justify-between border-b border-border px-6">
         <div className="flex items-center gap-2">
           <span
@@ -94,7 +94,7 @@ export function App() {
           />
         </AppSidebar>
 
-        <main className="w-full space-y-6">
+        <main className="flex min-h-0 w-full flex-1 flex-col lg:ml-76">
           <RequestBar
             method={method}
             url={url}
@@ -104,14 +104,14 @@ export function App() {
             onSubmit={handleSubmit}
           />
 
-          <div className="h-full grid grid-cols-[1fr_1px_1fr] border-t border-border">
+          <div className="h-full min-h-0 grid grid-cols-[1fr_1px_1fr] border-t border-border">
             <RequestTabs
               method={method}
               headers={headers}
               body={body}
               onHeadersChange={setHeaders}
               onBodyChange={setBody}
-              className="w-full"
+              className="min-h-0 flex-1 overflow-y-auto"
             />
 
             <span className="bg-border" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function App() {
               response={response}
               error={error}
               isLoading={isLoading}
-              className="w-full"
+              className="min-h-0 flex-1 overflow-y-auto"
             />
           </div>
         </main>

@@ -41,7 +41,7 @@ export function RequestBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-wrap items-center gap-2"
+      className="flex flex-wrap items-center gap-2 p-3 lg:p-4"
       aria-label="Barra de requisição"
     >
       <Select

@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
 import type { ProxyResponse } from "@/types/api";
 import { ResponsePanel, ResponsePanelEmpty } from "./response-panel";
 
@@ -9,8 +10,8 @@ function createResponse(overrides: Partial<ProxyResponse> = {}): ProxyResponse {
     statusText: "OK",
     durationMs: 142,
     headers: {
-      "content-type": "application/json; charset=utf-8",
-      "x-request-id": "req-123",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-ID": "req-123",
     },
     data: { ok: true, items: [1, 2] },
     ...overrides,
@@ -115,5 +116,40 @@ describe("ResponsePanel", () => {
         );
       }),
     ).toBeInTheDocument();
+  });
+
+  it("exibe uma mensagem quando não há headers na resposta", async () => {
+    const user = userEvent.setup();
+    const { getByText } = render(
+      <ResponsePanel
+        error={null}
+        isLoading={false}
+        response={createResponse({ headers: {} })}
+      />,
+    );
+
+    const headersTab = getByText(/headers/i);
+    await user.click(headersTab);
+
+    expect(getByText(/nenhum header/i)).toBeInTheDocument();
+  });
+
+  it("exibe os headers da resposta corretamente", async () => {
+    const user = userEvent.setup();
+    const { getByText } = render(
+      <ResponsePanel
+        error={null}
+        isLoading={false}
+        response={createResponse()}
+      />,
+    );
+
+    const headersTab = getByText(/headers/i);
+    await user.click(headersTab);
+
+    expect(getByText(/Content-Type/i)).toBeInTheDocument();
+    expect(getByText(/application\/json/i)).toBeInTheDocument();
+    expect(getByText(/X-Request-ID/i)).toBeInTheDocument();
+    expect(getByText(/req-123/i)).toBeInTheDocument();
   });
 });

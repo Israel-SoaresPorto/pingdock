@@ -96,7 +96,7 @@ export function RequestTabs({
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent value="headers" className="mt-4 space-y-2 px-2">
+      <TabsContent value="headers" className="space-y-2 p-3 overflow-y-auto">
         {headers.map((header, index) => {
           return (
             <HeaderItemInput
@@ -114,14 +114,14 @@ export function RequestTabs({
           type="button"
           variant="outline"
           onClick={handleAddHeader}
-          className="h-8 rounded-[6px] border-dashed border-border-strong bg-surface px-2.5 text-sm font-medium text-foreground shadow-none hover:bg-surface/80"
+          className="h-8 rounded-sm border-dashed border-border-strong bg-surface px-2.5 text-sm font-medium text-foreground shadow-none hover:bg-surface/80"
         >
           <Plus className="mr-2 size-3.5" />
           Adicionar header
         </Button>
       </TabsContent>
 
-      <TabsContent value="body" className="mt-4 space-y-2">
+      <TabsContent value="body" className="flex flex-col gap-2 p-3 overflow-y-auto">
         {isGetMethod && (
           <p className="text-sm text-muted-foreground">
             Requisições GET não enviam corpo. Troque o método para habilitar.
@@ -135,12 +135,11 @@ export function RequestTabs({
           placeholder='{ "chave": "valor" }'
           aria-label="Corpo JSON da requisição"
           aria-invalid={hasJsonError}
-          rows={8}
           className={cn(
-            "w-full resize-y rounded-md p-3 font-mono text-sm leading-[1.6] shadow-none",
+            "w-full flex-1 resize-none rounded-md p-3 font-mono text-sm leading-[1.6] shadow-none overflow-y-auto",
             isGetMethod
-              ? "min-h-40 resize-y rounded-md border-dashed border-border-strong bg-surface p-3 font-mono text-sm leading-[1.6] text-muted-foreground shadow-none disabled:cursor-not-allowed disabled:opacity-100"
-              : `min-h-40 resize-y rounded-md bg-background p-3 font-mono text-sm leading-[1.6] text-foreground shadow-none`,
+              ? "border-dashed border-border-strong bg-surface text-muted-foreground shadow-none disabled:cursor-not-allowed disabled:opacity-100"
+              : `bg-background text-foreground shadow-none`,
             hasJsonError
               ? "border-destructive text-destructive"
               : "border-border",
