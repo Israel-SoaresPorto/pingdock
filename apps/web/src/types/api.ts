@@ -1,9 +1,11 @@
 import type { HttpMethod } from './app';
 
+export type ProxyHeaders = Record<string, string>;
+
 export interface ProxyRequestPayload {
   url: string;
   method: HttpMethod;
-  headers: Record<string, string>;
+  headers: ProxyHeaders;
   body?: unknown;
 }
 
@@ -11,7 +13,7 @@ export interface ProxyResponse {
   status: number;
   statusText: string;
   durationMs: number;
-  headers: Record<string, string>;
+  headers: ProxyHeaders;
   data: unknown;
 }
 
