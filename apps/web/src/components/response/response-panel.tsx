@@ -24,7 +24,7 @@ export function ResponsePanelEmpty({
   return (
     <div
       className={cn(
-        "flex flex-col h-full items-center justify-center gap-2 p-4 text-sm text-muted-foreground",
+        "flex flex-col h-full items-center justify-center gap-2 p-4 text-sm text-muted-foreground text-center",
         className,
       )}
     >

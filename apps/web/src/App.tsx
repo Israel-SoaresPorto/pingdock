@@ -76,9 +76,6 @@ export function App() {
             PingDock
           </span>
         </div>
-        <span className="hidden text-sm text-muted-foreground sm:inline">
-          Cliente HTTP/REST
-        </span>
 
         <SidebarTrigger />
       </header>
@@ -94,7 +91,7 @@ export function App() {
           />
         </AppSidebar>
 
-        <main className="flex min-h-0 w-full flex-1 flex-col lg:ml-76">
+        <main className="flex min-h-0 w-full flex-1 flex-col">
           <RequestBar
             method={method}
             url={url}
@@ -104,23 +101,21 @@ export function App() {
             onSubmit={handleSubmit}
           />
 
-          <div className="h-full min-h-0 grid grid-cols-[1fr_1px_1fr] border-t border-border">
+          <div className="h-full min-h-0 grid grid-cols-2 border-t border-border">
             <RequestTabs
               method={method}
               headers={headers}
               body={body}
               onHeadersChange={setHeaders}
               onBodyChange={setBody}
-              className="min-h-0 flex-1 overflow-y-auto"
+              className="min-h-0 overflow-y-auto border-r border-border"
             />
-
-            <span className="bg-border" aria-hidden="true" />
 
             <ResponsePanel
               response={response}
               error={error}
               isLoading={isLoading}
-              className="min-h-0 flex-1 overflow-y-auto"
+              className="min-h-0 overflow-y-auto"
             />
           </div>
         </main>
