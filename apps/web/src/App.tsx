@@ -67,7 +67,7 @@ export function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex h-dvh flex-col bg-background text-foreground overflow-hidden">
       <header className="sticky top-0 bg-background flex h-14 items-center justify-between border-b border-border px-6">
         <div className="flex items-center gap-2">
           <span
@@ -88,7 +88,7 @@ export function App() {
           onClick={() => setIsMobileHistoryOpen((open) => !open)}
           aria-expanded={isMobileHistoryOpen}
           aria-controls="history-sidebar"
-          className="h-11 gap-2 rounded-[6px] border-border bg-surface px-3 text-[13px] font-medium text-foreground shadow-none hover:bg-background focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:hidden"
+          className="gap-2 rounded-sm border-border bg-surface px-3 text-sm font-medium text-foreground shadow-none hover:bg-background focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:hidden"
         >
           <History className="size-4" strokeWidth={1.5} aria-hidden="true" />
           <span>Histórico</span>
@@ -98,7 +98,7 @@ export function App() {
         </Button>
       </header>
 
-      <div className="flex flex-1 flex-wrap">
+      <div className="flex flex-1 min-h-0">
         <aside
           id="history-sidebar"
           aria-label="Histórico de requisições"
@@ -116,7 +116,7 @@ export function App() {
           />
         </aside>
 
-        <main className="w-full lg:ml-76 space-y-6">
+        <main className="flex min-h-0 w-full flex-1 flex-col lg:ml-76">
           <RequestBar
             method={method}
             url={url}
@@ -126,14 +126,14 @@ export function App() {
             onSubmit={handleSubmit}
           />
 
-          <div className="h-full grid grid-cols-[1fr_1px_1fr] border-t border-border">
+          <div className="h-full min-h-0 grid grid-cols-[1fr_1px_1fr] border-t border-border">
             <RequestTabs
               method={method}
               headers={headers}
               body={body}
               onHeadersChange={setHeaders}
               onBodyChange={setBody}
-              className="w-full"
+              className="min-h-0 flex-1 overflow-y-auto"
             />
 
             <span className="bg-border" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function App() {
               response={response}
               error={error}
               isLoading={isLoading}
-              className="w-full"
+              className="min-h-0 flex-1 overflow-y-auto"
             />
           </div>
         </main>

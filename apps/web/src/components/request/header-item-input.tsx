@@ -40,7 +40,7 @@ export function HeaderItemInput({
         aria-label={`Nome do header ${index + 1}`}
         disabled={!header.enabled}
         className={cn(
-          "h-9 min-w-35 flex-1 rounded-[6px] px-2.5 font-mono text-sm shadow-none ",
+          "h-9 min-w-35 flex-1 rounded-sm px-2.5 font-mono text-sm shadow-none ",
           header.enabled && "border-border-strong bg-background text-foreground",
           !header.enabled &&
             "border-border bg-surface text-muted-foreground line-through",
@@ -54,7 +54,7 @@ export function HeaderItemInput({
         aria-label={`Valor do header ${index + 1}`}
         disabled={!header.enabled}
         className={cn(
-          "h-9 min-w-45 flex-[1.4] rounded-[6px] px-2.5 font-mono text-sm shadow-none ",
+          "h-9 min-w-45 flex-[1.4] rounded-sm px-2.5 font-mono text-sm shadow-none ",
           header.enabled && "border-border-strong bg-background text-foreground",
           !header.enabled &&
             "border-border bg-surface text-muted-foreground line-through",
@@ -65,7 +65,7 @@ export function HeaderItemInput({
         variant="secondary"
         onClick={() => onRemove(header.id)}
         aria-label={`Remover header ${header.key || index + 1}`}
-        className="h-8 w-8 shrink-0 rounded-[6px] p-0 text-muted-foreground hover:bg-surface hover:text-foreground cursor-pointer"
+        className="h-8 w-8 shrink-0 rounded-sm p-0 text-muted-foreground hover:bg-surface hover:text-foreground cursor-pointer"
       >
         <X className="size-4" />
       </Button>
