@@ -1,0 +1,36 @@
+# Git e CI
+.git
+.gitignore
+.github
+
+# Dependências e artefatos de build
+node_modules
+**/node_modules
+dist
+**/dist
+apps/api/public
+coverage
+**/coverage
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+
+# Logs e caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-store
+
+# Documentação e metadados Docker/IDE
+docs
+README.md
+apps/*/README.md
+Dockerfile
+.dockerignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
