@@ -1,3 +1,6 @@
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import type { FastifyInstance } from "fastify";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildApp } from "./app.js";
@@ -285,4 +288,78 @@ describe("POST /api/proxy", () => {
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  describe("produção com arquivos estáticos (staticFiles)", () => {
+  let app: FastifyInstance | undefined;
+  let tempDir: string | undefined;
+
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    if (app) {
+      await app.close();
+      app = undefined;
+    }
+    if (tempDir) {
+      await rm(tempDir, { recursive: true, force: true });
+      tempDir = undefined;
+    }
+  });
+
+  it("serve / sem conflitar com /health nem com POST /api/proxy", async () => {
+    tempDir = await mkdtemp(path.join(os.tmpdir(), "pingdock-app-static-"));
+    await writeFile(
+      path.join(tempDir, "index.html"),
+      "<!doctype html><html><body>PingDock UI</body></html>",
+    );
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          statusText: "OK",
+          headers: { "content-type": "application/json" },
+        }),
+      ),
+    );
+
+    app = await buildApp({
+      fastify: { logger: false },
+      proxy: {
+        lookup: publicLookup,
+        rateLimit: { max: 1, timeWindow: "1 minute" },
+      },
+      staticFiles: { root: tempDir },
+    });
+
+    const rootRes = await app.inject({ method: "GET", url: "/" });
+    const healthRes = await app.inject({ method: "GET", url: "/health" });
+    const proxyRes = await app.inject({
+      method: "POST",
+      url: "/api/proxy",
+      payload: { method: "GET", url: "https://api.example.com/ok" },
+    });
+    const rateLimitedRes = await app.inject({
+      method: "POST",
+      url: "/api/proxy",
+      payload: { method: "GET", url: "https://api.example.com/ok" },
+    });
+    const rootAfterLimitRes = await app.inject({ method: "GET", url: "/" });
+    const unknownApiRes = await app.inject({
+      method: "GET",
+      url: "/api/unknown",
+    });
+
+    expect(rootRes.statusCode).toBe(200);
+    expect(rootRes.body).toContain("PingDock UI");
+    expect(healthRes.statusCode).toBe(200);
+    expect(healthRes.json()).toEqual({ status: "ok" });
+    expect(proxyRes.statusCode).toBe(200);
+    expect(proxyRes.json()).toMatchObject({ status: 200, data: { ok: true } });
+    expect(rateLimitedRes.statusCode).toBe(429);
+    expect(rootAfterLimitRes.statusCode).toBe(200);
+    expect(unknownApiRes.statusCode).toBe(404);
+    expect(unknownApiRes.json()).toEqual({ error: "Rota não encontrada." });
+  });
+});
 });

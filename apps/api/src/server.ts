@@ -17,6 +17,7 @@ async function start(): Promise<void> {
     proxy: {
       allowLocalhost,
     },
+    staticFiles: isProduction
   })
 
   if (allowLocalhost) {
