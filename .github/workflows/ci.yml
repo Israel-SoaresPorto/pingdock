@@ -23,3 +23,56 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test:run
       - run: pnpm build
+  
+  docker:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          load: true
+          push: false
+          tags: pingdock:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      
+      - name: Smoke test Docker image
+        run: |
+          set -eou pipefail
+
+          docker run -d --name pingdock-ci -p 3000:3000 pingdock:ci
+
+          trap 'docker logs pingdock-ci || true; docker rm -f pingdock-ci >/dev/null 2>&1 || true' EXIT
+          
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3000/health >/dev/null 2>&1; then
+              break
+            fi
+            if [ "$i" -eq 20 ]; then
+              echo "Container não ficou saudável a tempo"
+              exit 1
+            fi
+            sleep 1
+          done
+        
+          ROOT_STATUS="$(curl -sS -o /tmp/root.html -w '%{http_code}' http://127.0.0.1:3000/)"
+          test "$ROOT_STATUS" -eq 200
+          grep -qi '<html' /tmp/root.html
+          
+          SSRF_STATUS="$(curl -sS -o /tmp/ssrf.json -w '%{http_code}' \
+            -X POST http://127.0.0.1:3000/api/proxy \
+            -H 'content-type: application/json' \
+            -d '{"method":"GET","url":"http://127.0.0.1:3000/health"}')"
+          test "$SSRF_STATUS" -eq 400
+        
+          API_404_STATUS="$(curl -sS -o /tmp/api404.json -w '%{http_code}' http://127.0.0.1:3000/api/inexistente)"
+          test "$API_404_STATUS" -eq 404
+         
+         
