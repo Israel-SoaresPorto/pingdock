@@ -109,7 +109,10 @@ export function ResponsePanel({
   }
 
   return (
-    <Tabs defaultValue="body" className={className}>
+    <Tabs
+      defaultValue="body"
+      className={cn("min-h-0 overflow-hidden", className)}
+    >
       <TabsList
         className="w-full justify-start rounded-none border-b border-border bg-transparent p-1"
         variant="line"
@@ -127,11 +130,11 @@ export function ResponsePanel({
           Headers
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="body" className="h-full overflow-y-auto">
+      <TabsContent value="body" className="min-h-0 p-3">
         {error ? (
           <ResponsePanelError error={error} />
         ) : response ? (
-          <ResponseContent response={response} className="p-3 h-full" />
+          <ResponseContent response={response} className="h-full" />
         ) : (
           <ResponsePanelEmpty>
             Nenhuma resposta ainda. Envie uma requisição para ver o conteúdo da
@@ -139,7 +142,7 @@ export function ResponsePanel({
           </ResponsePanelEmpty>
         )}
       </TabsContent>
-      <TabsContent value="headers" className="h-full px-3 pb-2 overflow-y-auto">
+      <TabsContent value="headers" className="min-h-0 px-3 pb-2 overflow-y-auto">
         {response ? (
           <ResponseHeaders
             headers={response.headers}

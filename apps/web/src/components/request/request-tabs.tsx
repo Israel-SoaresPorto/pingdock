@@ -73,7 +73,10 @@ export function RequestTabs({
   );
 
   return (
-    <Tabs defaultValue="headers" className={className}>
+    <Tabs
+      defaultValue="headers"
+      className={cn("min-h-0 overflow-hidden", className)}
+    >
       <TabsList
         className="w-full justify-start rounded-none border-b border-border bg-transparent p-1"
         variant="line"
@@ -96,7 +99,10 @@ export function RequestTabs({
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent value="headers" className="space-y-2 p-3 overflow-y-auto">
+      <TabsContent
+        value="headers"
+        className="min-h-0 space-y-2 overflow-y-auto p-3"
+      >
         {headers.map((header, index) => {
           return (
             <HeaderItemInput
@@ -121,7 +127,10 @@ export function RequestTabs({
         </Button>
       </TabsContent>
 
-      <TabsContent value="body" className="flex flex-col gap-2 p-3 overflow-y-auto">
+      <TabsContent
+        value="body"
+        className="min-h-0 flex flex-col gap-2 overflow-y-auto p-3"
+      >
         {isGetMethod && (
           <p className="text-sm text-muted-foreground">
             Requisições GET não enviam corpo. Troque o método para habilitar.

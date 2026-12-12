@@ -65,7 +65,7 @@ export function App() {
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-background text-foreground overflow-hidden">
+    <div className="flex h-dvh flex-col bg-background text-foreground overflow-hidden w-full">
       <header className="sticky top-0 bg-background flex h-14 items-center justify-between border-b border-border px-6">
         <div className="flex items-center gap-2">
           <span
@@ -80,7 +80,7 @@ export function App() {
         <SidebarTrigger />
       </header>
 
-      <div className="flex flex-1">
+      <div className="flex min-h-0 flex-1">
         <AppSidebar>
           <HistorySidebar
             items={history}
@@ -101,21 +101,21 @@ export function App() {
             onSubmit={handleSubmit}
           />
 
-          <div className="h-full min-h-0 grid grid-cols-2 border-t border-border">
+          <div className="grid min-h-0 flex-1 grid-cols-2 overflow-hidden border-t border-border">
             <RequestTabs
               method={method}
               headers={headers}
               body={body}
               onHeadersChange={setHeaders}
               onBodyChange={setBody}
-              className="min-h-0 overflow-y-auto border-r border-border"
+              className="min-h-0 flex-1 border-r border-border"
             />
 
             <ResponsePanel
               response={response}
               error={error}
               isLoading={isLoading}
-              className="min-h-0 overflow-y-auto"
+              className="min-h-0 flex-1"
             />
           </div>
         </main>

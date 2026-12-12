@@ -40,7 +40,7 @@ export function ResponseContent({ response, className }: ResponseContentProps) {
   return (
     <section
       aria-label="Painel de resposta"
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("flex h-full min-h-0 flex-col gap-4", className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
@@ -61,9 +61,9 @@ export function ResponseContent({ response, className }: ResponseContentProps) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 h-full overflow-y-auto rounded-sm border border-border bg-surface">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-sm border border-border bg-surface">
         {formattedBody !== null ? (
-          <pre className="overflow-x-auto max-h-none whitespace-pre-wrap wrap-break-word p-4 font-mono text-2xs leading-[1.6] text-foreground">
+          <pre className="max-w-full overflow-x-auto whitespace-pre-wrap wrap-break-word p-4 font-mono text-2xs leading-[1.6] text-foreground">
             {formattedBody}
           </pre>
         ) : (
